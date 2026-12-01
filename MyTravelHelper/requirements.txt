@@ -1,0 +1,10 @@
+# MyTravelHelper - libraries to install
+# CPU-only build of PyTorch (smaller download, no GPU needed)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+transformers>=4.44,<5
+huggingface_hub>=0.24
+sentencepiece>=0.2.0
+protobuf>=4.25
+streamlit>=1.37
+pandas>=2.0

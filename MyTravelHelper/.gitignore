@@ -1,0 +1,9 @@
+# Model cache - do NOT submit / commit (re-downloaded automatically)
+hf_cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+*.zip
+.venv/
