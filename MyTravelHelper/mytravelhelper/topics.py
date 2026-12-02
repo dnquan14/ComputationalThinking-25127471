@@ -18,7 +18,7 @@ def detect_topics(text: str, threshold: float = config.TOPIC_THRESHOLD,
     zs_pipe = zs_pipe or get_pipeline("zero_shot")
     topics = topics or config.TOPICS
     out = zs_pipe(normalize(text), candidate_labels=topics,
-                  hypothesis_template=config.TOPIC_TEMPLATE, multi_label=True)
+                  hypothesis_template=config.TOPIC_TEMPLATE, multi_label=True, batch_size=16)
     scores = {lab: round(float(s), 4) for lab, s in zip(out["labels"], out["scores"])}
     detected = [lab for lab, s in scores.items() if s >= threshold]
     return {"topics": detected, "scores": scores}

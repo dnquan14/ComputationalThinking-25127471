@@ -17,6 +17,17 @@ CACHE_DIR = Path(os.environ.get("MTH_CACHE_DIR", PROJECT_ROOT / "hf_cache"))
 os.environ.setdefault("HF_HOME", str(CACHE_DIR))
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
+if os.name == "nt":
+    # On Windows, creating symlinks often needs admin rights / Developer Mode
+    # (WinError 1314). Tell huggingface_hub to copy files into the cache instead.
+    try:
+        import huggingface_hub.file_download as _hf_fd
+
+        _hf_fd.are_symlinks_supported = lambda *args, **kwargs: False
+    except Exception:  # pragma: no cover
+        pass
 
 # ---------------------------------------------------------------------------
 # Models (all free, public, run locally on CPU with ``transformers``)

@@ -37,7 +37,7 @@ def sentiment_batch(texts: list[str], pipe=None) -> list[dict]:
     if not texts:
         return []
     pipe = pipe or get_pipeline("sentiment")
-    outputs = pipe(texts, top_k=None, truncation=True)
+    outputs = pipe(texts, top_k=None, truncation=True, batch_size=16)
     results = []
     for out in outputs:
         if isinstance(out, dict):  # older transformers versions
@@ -71,7 +71,7 @@ def detect_aspects_zero_shot(clause: str, threshold: float = config.ASPECT_ZS_TH
     zs_pipe = zs_pipe or get_pipeline("zero_shot")
     labels = list(config.ASPECT_LABELS.values())
     out = zs_pipe(clause, candidate_labels=labels,
-                  hypothesis_template="This text is about {}.", multi_label=True)
+                  hypothesis_template="This text is about {}.", multi_label=True, batch_size=16)
     reverse = {v: k for k, v in config.ASPECT_LABELS.items()}
     return {reverse[lab]: round(float(s), 4)
             for lab, s in zip(out["labels"], out["scores"]) if s >= threshold}

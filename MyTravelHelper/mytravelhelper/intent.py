@@ -17,7 +17,7 @@ def classify_intent(text: str, top_k: int = 3, zs_pipe=None) -> dict:
     descriptions = list(config.INTENTS.values())
     reverse = {v: k for k, v in config.INTENTS.items()}
     out = zs_pipe(normalize(text), candidate_labels=descriptions,
-                  hypothesis_template=config.INTENT_TEMPLATE, multi_label=False)
+                  hypothesis_template=config.INTENT_TEMPLATE, multi_label=False, batch_size=16)
     ranking = [{"intent": reverse[lab], "description": lab, "score": round(float(s), 4)}
                for lab, s in zip(out["labels"], out["scores"])]
     best = ranking[0]
